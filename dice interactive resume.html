@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earl John Mariano | Computer Engineering Student</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <canvas id="warp-canvas"></canvas>
+        
+        <div class="intro-content" id="intro-content">
+            <div class="glitch-container">
+                <h1 class="cyber-title" data-text="WELCOME TO MY DICE">WELCOME TO MY DICE</h1>
+            </div>
+            
+            <div class="slogan-box">
+                <span class="prefix">> SYSTEM_READY:</span>
+                <span class="typing-slogan">Where every click rolls me</span>
+                <span class="cursor">_</span>
+            </div>
+
+            <button id="start-btn" class="cyber-button">
+                <span class="btn-text">INITIALIZE SYSTEM</span>
+                <span class="btn-glitch"></span>
+                <span class="btn-tag">R-01</span>
+            </button>
+        </div>
+        
+        <div class="vignette"></div>
+    </div>
+
+    <!-- Background Game Music -->
+    <audio id="bg-music" autoplay loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="nebula-bg">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
+    </div>
+    <canvas id="particle-canvas"></canvas>
+    <div class="noise-overlay"></div>
+
+    <main class="viewport">
+        
+        <button id="sound-toggle" class="sound-btn" aria-label="Toggle Sound">
+            <div class="equalizer">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <span class="sound-label">AUDIO OFF</span>
+        </button>
+        
+        <div class="tracker">
+            <span id="progress-text">SYSTEM STATUS: 0/6</span>
+            <div class="progress-bar"><div class="fill" id="progress-fill"></div></div>
+        </div>
+
+        <section class="scene-container" id="scene">
+            <div class="dice-assembly">
+                <div class="dice" id="dice" tabindex="0" role="button" aria-label="Interact with Dice">
+                    
+                    <div class="face front"><div class="pip center"></div></div>
+                    
+                    <div class="face back">
+                        <div class="col"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+                        <div class="col"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
+                    </div>
+                    
+                    <div class="face right">
+                        <div class="pip top-left"></div><div class="pip center"></div><div class="pip bottom-right"></div>
+                    </div>
+                    
+                    <div class="face left">
+                        <div class="col"><div class="pip"></div><div class="pip"></div></div>
+                        <div class="col"><div class="pip"></div><div class="pip"></div></div>
+                    </div>
+                    
+                    <div class="face top">
+                        <div class="pip top-left"></div><div class="pip bottom-right"></div>
+                    </div>
+                    
+                    <div class="face bottom">
+                        <div class="col"><div class="pip"></div><div class="pip"></div></div>
+                        <div class="pip center"></div>
+                        <div class="col"><div class="pip"></div><div class="pip"></div></div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="platform-shadow"></div>
+            
+            <div class="instruction-tooltip" id="tooltip">
+                <div class="mouse-icon"></div>
+                <span>DRAG TO ROTATE &bull; CLICK TO ROLL</span>
+            </div>
+        </section>
+
+        <section class="interface-layer" id="interface">
+            
+            <article class="data-card" data-face="1" style="--accent: var(--p1);">
+                <header><span class="index">01</span><h3>Profile</h3></header>
+                <div class="content">
+                    <div class="profile-container">
+                        <div class="profile-pic-wrapper">
+                            <div class="pic-frame">
+                                <img src="mypic.png" alt="Earl John Mariano" class="profile-pic">
+                            </div>
+                            <div class="pic-glow"></div>
+                        </div>
+                        <div class="profile-info-scroll">
+                            <div class="profile-info">
+                                <h1 class="name-title">Earl John Mariano</h1>
+                                <p class="role-title">Computer Engineering Student</p>
+                                <p>A 3rd-year Computer Engineering student who loves figuring out how things work from the inside out. I spend my time balancing the world of hardware and software, learning how to turn complex code into real-world projects.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="data-card" data-face="2" style="--accent: var(--p2);">
+    <header class="game-hud-header">
+        <span class="index">02</span>
+        <h3>Skills</h3>
+        <div class="hud-line"></div>
+    </header>
+    
+    <div class="content">
+        <div class="skills-game-layout">
+            
+            <div class="stat-block">
+                
+                <div class="stat-row" style="--stat-color: #f472b6;">
+                    <div class="hex-icon-wrapper">
+                        <div class="hex-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-label">
+                            <span>COMMUNICATION</span>
+                            <span class="stat-val">90%</span>
+                        </div>
+                        <div class="xp-bar-container">
+                            <div class="xp-bar-fill" style="width: 90%;">
+                                <div class="scan-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-row" style="--stat-color: #a78bfa;">
+                    <div class="hex-icon-wrapper">
+                        <div class="hex-icon">
+                            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-label">
+                            <span>TEAMWORK</span>
+                            <span class="stat-val">85%</span>
+                        </div>
+                        <div class="xp-bar-container">
+                            <div class="xp-bar-fill" style="width: 85%;">
+                                <div class="scan-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-row" style="--stat-color: #34d399;">
+                    <div class="hex-icon-wrapper">
+                        <div class="hex-icon">
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </div>
+                    </div>
+                    <div class="stat-details">
+                        <div class="stat-label">
+                            <span>TIME MGMT</span>
+                            <span class="stat-val">70%</span>
+                        </div>
+                        <div class="xp-bar-container">
+                            <div class="xp-bar-fill" style="width: 70%;">
+                                <div class="scan-glare"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="bot-display-case">
+                <div class="bot-label">COMPANION: ACTIVE</div>
+                <div class="bot-wrapper">
+                    <div class="holo-drone">
+                        <div class="propeller left"></div>
+                        <div class="propeller right"></div>
+                        <div class="drone-body">
+                            <div class="sensor-eye"></div>
+                            <div class="status-lights"><span></span><span></span><span></span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="perk-deck">
+            <span class="perk-badge">⚡ Embedded Sys</span>
+            <span class="perk-badge">🛠️ Troubleshooting</span>
+            <span class="perk-badge">📊 Project Mgmt</span>
+        </div>
+    </div>
+</article>
+
+            <article class="data-card" data-face="3" style="--accent: var(--p3);">
+    <header><span class="index">03</span><h3>Education</h3></header>
+    <div class="content">
+        
+        <div class="education-timeline">
+            <div class="timeline-line"></div>
+
+            <div class="edu-node current">
+                <div class="node-dot pulse"></div>
+                
+                <div class="edu-card">
+                    <div class="logo-wrapper">
+                        <img src="puplogo.png" alt="PUP" class="school-logo">
+                    </div>
+                    <div class="edu-details">
+                        <div class="edu-header">
+                            <h4>BS Computer Engineering</h4>
+                            <span class="status-badge">Current</span>
+                        </div>
+                        <p class="school">Polytechnic University of the Philippines</p>
+                        <span class="year">2023 - Present</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="edu-node">
+                <div class="node-dot"></div>
+                
+                <div class="edu-card">
+                    <div class="logo-wrapper">
+                        <img src="mmsi.png" alt="Melchor" class="school-logo">
+                    </div>
+                    <div class="edu-details">
+                        <div class="edu-header">
+                            <h4>STEM Strand</h4>
+                            <span class="status-badge outline">With Honors</span>
+                        </div>
+                        <p class="school">Melchor Memorial School, Inc.</p>
+                        <span class="year">2021 - 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="edu-node">
+                <div class="node-dot"></div>
+                
+                <div class="edu-card">
+                    <div class="logo-wrapper">
+                        <img src="onhs.png" alt="Ondoy" class="school-logo">
+                    </div>
+                    <div class="edu-details">
+                        <div class="edu-header">
+                            <h4>Junior High School</h4>
+                            <span class="status-badge outline">Valedictorian</span>
+                        </div>
+                        <p class="school">Ondoy National High School</p>
+                        <span class="year">2017 - 2021</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</article>
+
+<article class="data-card" data-face="4" style="--accent: var(--p4);">
+    <header><span class="index">04</span><h3>Leadership & Work</h3></header>
+    <div class="content">
+        
+        <div class="leadership-list">
+            
+            <div class="lead-item">
+                <div class="lead-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                    </svg>
+                </div>
+                <div class="lead-info">
+                    <div class="role-header">
+                        <span class="role-badge">Intern</span>
+                        <span class="year-hint">2026</span>
+                    </div>
+                    <h4>Journeytech Incorporation</h4>
+                    <div class="location-row">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>3rd Flr. RPB Bldg. Ninoy Aquino Avenue, San Dionisio, Parañaque City</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lead-item">
+                <div class="lead-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                        <path d="M2 2l7.586 7.586"></path>
+                    </svg>
+                </div>
+                <div class="lead-info">
+                    <div class="role-header">
+                        <span class="role-badge">Editor-In-Chief</span>
+                    </div>
+                    <h4>The Patriot</h4>
+                    <p class="sub-detail">The Official Student Publication of PUP Parañaque</p>
+                </div>
+            </div>
+
+            <div class="lead-item">
+                <div class="lead-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <div class="lead-info">
+                    <div class="role-header">
+                        <span class="role-badge">Vice President</span>
+                    </div>
+                    <h4>OES SPG</h4>
+                    <p class="sub-detail">Ondoy Elementary School</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</article>
+
+            <article class="data-card" data-face="5" style="--accent: var(--p5);">
+                <header><span class="index">05</span><h3>Distinctions</h3></header>
+                <div class="content">
+                    
+                    <div class="trophy-case-scroll">
+                        
+                        <div class="trophy-card gold">
+                            <div class="trophy-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="8" r="7"></circle>
+                                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                                </svg>
+                                <div class="icon-glow"></div>
+                            </div>
+                            <div class="trophy-info">
+                                <h4>Batch Valedictorian</h4>
+                                <p>ONHS-JHS • With Honors</p>
+                            </div>
+                            <div class="shine-effect"></div>
+                        </div>
+
+                        <div class="trophy-card cyan">
+                            <div class="trophy-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2 20h20"></path>
+                                    <path d="M5 20v-9a7 7 0 0 1 14 0v9"></path>
+                                    <path d="M12 11v9"></path>
+                                </svg>
+                                <div class="icon-glow"></div>
+                            </div>
+                            <div class="trophy-info">
+                                <h4>Academic Proficiency</h4>
+                                <p>Outstanding in Science • Research • Social Science</p>
+                            </div>
+                            <div class="shine-effect"></div>
+                        </div>
+
+                        <div class="trophy-card purple">
+                            <div class="trophy-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                                    <path d="M2 2l7.586 7.586"></path>
+                                </svg>
+                                <div class="icon-glow"></div>
+                            </div>
+                            <div class="trophy-info">
+                                <h4>Arts & Communication</h4>
+                                <p>English • Filipino • Culture & Arts • Art Award</p>
+                            </div>
+                            <div class="shine-effect"></div>
+                        </div>
+
+                        <div class="trophy-card orange">
+                            <div class="trophy-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                                <div class="icon-glow"></div>
+                            </div>
+                            <div class="trophy-info">
+                                <h4>Service & Character</h4>
+                                <p>Service Awardee • Catechist • Melchorian Recognition</p>
+                            </div>
+                            <div class="shine-effect"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </article>
+
+            <article class="data-card" data-face="6" style="--accent: var(--p6);">
+                <header><span class="index">06</span><h3>Uplink</h3></header>
+                <div class="content">
+                    <div class="contact-grid">
+                        <div class="c-item">
+                            <span class="label">Location</span>
+                            <span class="val">Don Bosco, Parañaque City, Metro Manila</span>
+                        </div>
+                        <div class="c-item">
+                            <span class="label">Mobile</span>
+                            <span class="val"><a href="tel:09086392710">0908-639-2710</a></span>
+                        </div>
+                        <div class="c-item">
+                            <span class="label">Email</span>
+                            <span class="val"><a href="mailto:earljohnmariano@gmail.com">earljohnmariano@gmail.com</a></span>
+                        </div>
+                    </div>
+                    <div style="margin-top:12px; display:flex; gap:10px;">
+                        <button class="cta-button" onclick="window.location.href='mailto:earljohnmariano@gmail.com'">Email Me</button>
+                        <button class="cta-button" onclick="window.location.href='tel:09086392710'">Call</button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+
+        <nav class="control-deck">
+            <div class="deck-line"></div>
+            <div class="deck-line"></div>
+            <button class="nav-btn" data-target="1" style="--btn-color: var(--p1)">01</button>
+            <button class="nav-btn" data-target="2" style="--btn-color: var(--p2)">02</button>
+            <button class="nav-btn" data-target="3" style="--btn-color: var(--p3)">03</button>
+            <button class="nav-btn" data-target="4" style="--btn-color: var(--p4)">04</button>
+            <button class="nav-btn" data-target="5" style="--btn-color: var(--p5)">05</button>
+            <button class="nav-btn" data-target="6" style="--btn-color: var(--p6)">06</button>
+            <div class="deck-line"></div>
+            <div class="deck-line"></div>
+        </nav>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
